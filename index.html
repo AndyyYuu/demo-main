@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>山海经主地图</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: black;
+    }
+
+    video {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    #clickArea {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      cursor: pointer;
+    }
+
+    #hint {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 18px;
+      z-index: 3;
+      opacity: 0.8;
+    }
+    #resetBtn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+  </style>
+</head>
+<body>
+
+<video id="bgVideo" muted playsinline preload="auto">
+  <source src="bg.mp4" type="video/mp4">
+</video>
+
+<div id="clickArea"></div>
+<div id="hint">点击继续</div>
+<button id="resetBtn">重置进度</button>
+
+
+<script>
+  const lessons = [
+    { start: 0, end: 1.2, url: 'lesson1.html' },
+    { start: 1.2, end: 2.25, url: 'lesson2.html' },
+    { start: 2.25, end: 4.7, url: 'lesson3.html' }
+  ];
+
+  const video = document.getElementById('bgVideo');
+  const hint = document.getElementById('hint');
+  let canClick = true;
+
+  let lessonIndex = Number(localStorage.getItem('lessonIndex')) || 0;
+  
+
+  // 接收课程完成的 ok
+  window.addEventListener('load', () => {
+    if (localStorage.getItem('lesson_ok') === 'true') {
+      localStorage.removeItem('lesson_ok');
+      lessonIndex++;
+      localStorage.setItem('lessonIndex', lessonIndex);
+      canClick = true;
+      hint.innerText = '点击继续';
+    }
+  });
+
+  document.getElementById('clickArea').addEventListener('click', () => {
+    if (!canClick) return;
+    if (lessonIndex >= lessons.length) {
+      hint.innerText = '课程已完成';
+      return;
+    }
+
+    const { start, end, url } = lessons[lessonIndex];
+
+    canClick = false;
+    
+    video.currentTime = start;
+    video.play();
+
+    const checkTime = () => {
+      if (video.currentTime >= end) {
+  video.pause();
+  video.removeEventListener('timeupdate', checkTime);
+    
+  // 等 2 秒再跳转
+  setTimeout(() => {
+    window.location.href = url;
+  }, 1000);
+}
+
+    };
+    
+
+
+    video.addEventListener('timeupdate', checkTime);
+  });
+  document.getElementById('resetBtn').addEventListener('click', () => {
+  localStorage.removeItem('lessonIndex');
+  localStorage.removeItem('lesson_ok');
+  location.reload();
+});
+
+</script>
+
+</body>
+</html>

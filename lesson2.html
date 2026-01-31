@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>第二节课</title>
+</head>
+<body>
+  <h1>第二节课内容</h1>
+  <button onclick="finish()">完成课程</button>
+
+  <script>
+    function finish() {
+      localStorage.setItem('lesson_ok', 'true');
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

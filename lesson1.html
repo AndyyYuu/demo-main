@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>第一节课</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+      color: white;
+      flex-direction: column;
+    }
+
+    button {
+      padding: 12px 24px;
+      font-size: 18px;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>第一节课内容</h1>
+<p>这里是课程 1 的内容</p>
+
+<button id="finish">完成课程</button>
+
+<script>
+  document.getElementById('finish').addEventListener('click', () => {
+    localStorage.setItem('lesson_ok', 'true');
+    window.location.href = 'index.html';
+  });
+</script>
+
+</body>
+</html>
